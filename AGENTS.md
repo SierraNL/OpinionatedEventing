@@ -45,6 +45,8 @@ tests/
 
    **Library dependency versions are floors.** The versions in `Directory.Packages.props` for `Microsoft.Extensions.*`, EF Core and other packages the shipped libraries depend on are the *minimum* version consumers are forced to; raising one forces every consumer up. Do not bump them for routine patch/minor releases. Bump only when the library needs a fix or API from the newer version (e.g. a security fix), as a deliberate manual change that moves the whole set of related packages together (all `Microsoft.EntityFrameworkCore*`, all `Microsoft.Extensions.*`) to avoid `NU1605` downgrade errors. Dependabot is configured to ignore patch/minor updates for these; test-only and sample-only packages may float.
 
+   **Security pins for transitive dependencies.** To force a patched version of a vulnerable *transitive* package, add a `PackageVersion` entry (per-TFM `Condition` where the 10.0.x / 11.0.x lines differ) in the "Security pins" group of `Directory.Packages.props`, plus a direct `<PackageReference Include="..." PrivateAssets="All" />` (with a comment citing the advisory) in each affected project. Do not enable `CentralPackageTransitivePinningEnabled`; the repo uses explicit per-project references instead.
+
 9. **No mocking frameworks in tests.** Use `InMemoryOutboxStore`, `FakePublisher`, `FakeMessagingContext` from `OpinionatedEventing.Testing`, or hand-written fakes.
 
 10. **Integration tests must be tagged.** `[Trait("Category", "Integration")]` on any test that needs Docker / Testcontainers. This lets CI skip them on fast runs.
