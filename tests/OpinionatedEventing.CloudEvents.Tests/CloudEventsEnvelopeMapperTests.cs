@@ -156,12 +156,9 @@ public sealed class CloudEventsEnvelopeMapperTests
         var json = CloudEventsEnvelopeMapper.Serialize(message, options);
 
         using var doc = JsonDocument.Parse(json);
-        var jsonObject = new Dictionary<string, JsonElement>();
-        foreach (var property in doc.RootElement.EnumerateObject())
-        {
-            if (property.Name != missingProperty)
-                jsonObject[property.Name] = property.Value.Clone();
-        }
+        var jsonObject = doc.RootElement.EnumerateObject()
+            .Where(property => property.Name != missingProperty)
+            .ToDictionary(property => property.Name, property => property.Value.Clone());
         var mutatedJson = JsonSerializer.Serialize(jsonObject);
 
         Assert.Throws<FormatException>(() => CloudEventsEnvelopeMapper.Deserialize(mutatedJson));
