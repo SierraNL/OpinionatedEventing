@@ -18,6 +18,17 @@ updates:
         update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]
       - dependency-name: "Microsoft.EntityFrameworkCore*"
         update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]
+      # Transport/Aspire packages referenced by the shipped libraries are floors as well (see AGENTS.md):
+      # bump them manually when a fix or API is needed. Aspire.Hosting.AppHost, .Dotnet and .PostgreSQL are
+      # only used by the samples and keep floating via the aspire group.
+      - dependency-name: "RabbitMQ.Client"
+        update-types: ["version-update:semver-minor", "version-update:semver-patch"]
+      - dependency-name: "Aspire.Hosting"
+        update-types: ["version-update:semver-minor", "version-update:semver-patch"]
+      - dependency-name: "Aspire.Hosting.RabbitMQ"
+        update-types: ["version-update:semver-minor", "version-update:semver-patch"]
+      - dependency-name: "Aspire.Hosting.Azure.ServiceBus"
+        update-types: ["version-update:semver-minor", "version-update:semver-patch"]
       # OpenTelemetry stays on the minimal supported version; bump it manually when a release is needed.
       - dependency-name: "OpenTelemetry"
     groups:
