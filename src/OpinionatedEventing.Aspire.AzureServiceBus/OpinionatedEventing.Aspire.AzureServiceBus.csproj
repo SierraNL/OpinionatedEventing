@@ -5,6 +5,11 @@
     <PackageTags>$(PackageTags) aspire azure azure-service-bus local-dev</PackageTags>
   </PropertyGroup>
 
+  <!-- Force Microsoft.Bcl.Cryptography >= 10.0.16 / 11.0.1, pulled in transitively via Aspire.Hosting.Azure.ServiceBus (GHSA-jhxf-6qff-p2jg). -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Bcl.Cryptography" PrivateAssets="All" />
+  </ItemGroup>
+
   <ItemGroup>
     <PackageReference Include="Aspire.Hosting.Azure.ServiceBus" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
